@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "question": "What does the abstract say about the Transformer architecture?",
+    "expected_answer": "The Transformer is a simple network architecture based solely on attention mechanisms, using an encoder-decoder structure without recurrence or convolutions. It achieved strong machine translation results and showed good generalization to English constituency parsing.",
+    "expected_pages": [1],
+    "topic": "Abstract"
+  },
+  {
+    "id": 2,
+    "question": "How are the Transformer encoder and decoder structured?",
+    "expected_answer": "The encoder is a stack of six identical layers, each with multi-head self-attention and a position-wise feed-forward network. The decoder is also a stack of six identical layers and adds encoder-decoder attention between its masked self-attention and feed-forward sublayers.",
+    "expected_pages": [3],
+    "topic": "Encoder and decoder"
+  },
+  {
+    "id": 3,
+    "question": "How does self-attention work in the Transformer?",
+    "expected_answer": "For each position, the model creates queries, keys, and values and computes scaled dot-product attention. Dot products are divided by the square root of the key dimension, passed through softmax to obtain attention weights, and then used to calculate the weighted sum of the values.",
+    "expected_pages": [3, 4, 5],
+    "topic": "Self-attention"
+  },
+  {
+    "id": 4,
+    "question": "What is the role of encoder-decoder attention?",
+    "expected_answer": "Encoder-decoder attention lets each position in the decoder attend to all positions in the encoder output, allowing the decoder to use information from the input sequence.",
+    "expected_pages": [5],
+    "topic": "Encoder-decoder attention"
+  },
+  {
+    "id": 5,
+    "question": "How does positional encoding provide sequence order information?",
+    "expected_answer": "Because the Transformer has no recurrence or convolution, positional encodings are added to input embeddings. Sinusoidal functions of different frequencies encode absolute and relative positions, while learned positional embeddings are also possible.",
+    "expected_pages": [6],
+    "topic": "Positional encoding"
+  },
+  {
+    "id": 6,
+    "question": "Why do the authors say recurrent models limit parallelization during training?",
+    "expected_answer": "Recurrent models compute hidden states sequentially, with each position depending on the previous hidden state. This prevents parallelization across positions within a training example, which becomes especially important for long sequences.",
+    "expected_pages": [2],
+    "topic": "Introduction"
+  },
+  {
+    "id": 7,
+    "question": "What do the encoder and decoder do in the sequence-transduction architecture?",
+    "expected_answer": "The encoder maps the input sequence of symbol representations to continuous representations. Given those representations, the decoder generates the output sequence one symbol at a time, consuming previously generated symbols as additional input.",
+    "expected_pages": [3],
+    "topic": "Transformer architecture"
+  },
+  {
+    "id": 8,
+    "question": "What two sublayers make up each Transformer encoder layer, and how are their outputs handled?",
+    "expected_answer": "Each encoder layer has a multi-head self-attention sublayer and a position-wise fully connected feed-forward network. A residual connection and layer normalization are applied around each sublayer.",
+    "expected_pages": [3],
+    "topic": "Encoder"
+  },
+  {
+    "id": 9,
+    "question": "How does the Transformer decoder prevent a position from using future output tokens?",
+    "expected_answer": "The decoder masks attention connections to subsequent positions. The output embeddings are offset by one position, so a prediction at position i can depend only on known outputs at positions before i.",
+    "expected_pages": [3],
+    "topic": "Decoder"
+  },
+  {
+    "id": 10,
+    "question": "How does the paper define an attention function?",
+    "expected_answer": "An attention function maps a query and a set of key-value pairs to an output. It computes the output as a weighted sum of the values, with each weight determined by the compatibility of the query with the corresponding key.",
+    "expected_pages": [4],
+    "topic": "Attention"
+  },
+  {
+    "id": 11,
+    "question": "How is scaled dot-product attention computed?",
+    "expected_answer": "The model takes dot products of queries with keys, divides them by the square root of the key dimension, applies softmax to obtain weights, and uses those weights to form a weighted sum of the values.",
+    "expected_pages": [4],
+    "topic": "Scaled dot-product attention"
+  },
+  {
+    "id": 12,
+    "question": "Why does scaled dot-product attention divide query-key dot products by the square root of the key dimension?",
+    "expected_answer": "For large key dimensions, dot products can become large and push softmax into regions with extremely small gradients. Dividing by the square root of the key dimension counteracts this effect.",
+    "expected_pages": [4],
+    "topic": "Scaled dot-product attention"
+  },
+  {
+    "id": 13,
+    "question": "How does dot-product attention compare with additive attention in the paper?",
+    "expected_answer": "Additive attention computes compatibility with a feed-forward network containing one hidden layer. The paper says dot-product attention is faster and more space-efficient in practice because it uses highly optimized matrix multiplication, although additive attention can outperform unscaled dot-product attention for larger key dimensions.",
+    "expected_pages": [4],
+    "topic": "Attention mechanisms"
+  },
+  {
+    "id": 14,
+    "question": "How does multi-head attention combine its attention heads?",
+    "expected_answer": "It separately projects queries, keys, and values into multiple learned lower-dimensional spaces and performs attention in parallel for each head. The head outputs are concatenated and linearly projected to produce the final output.",
+    "expected_pages": [4, 5],
+    "topic": "Multi-head attention"
+  },
+  {
+    "id": 15,
+    "question": "How many attention heads and what per-head key and value dimensions did the paper use?",
+    "expected_answer": "The paper uses eight parallel attention heads. For each head, the key and value dimensions are 64, equal to the model dimension of 512 divided by eight.",
+    "expected_pages": [5],
+    "topic": "Multi-head attention"
+  },
+  {
+    "id": 16,
+    "question": "What benefit does the paper attribute to multi-head attention?",
+    "expected_answer": "Multi-head attention lets the model jointly attend to information from different representation subspaces at different positions. The paper notes that using a single head can inhibit this through averaging.",
+    "expected_pages": [5],
+    "topic": "Multi-head attention"
+  },
+  {
+    "id": 17,
+    "question": "What are the three ways the Transformer uses multi-head attention?",
+    "expected_answer": "It uses encoder-decoder attention, encoder self-attention, and decoder self-attention. Encoder-decoder attention uses decoder queries with keys and values from encoder outputs; encoder self-attention uses the preceding encoder layer's representations; decoder self-attention is restricted to the current and earlier positions.",
+    "expected_pages": [5],
+    "topic": "Attention applications"
+  },
+  {
+    "id": 18,
+    "question": "In an encoder self-attention layer, where do the queries, keys, and values come from?",
+    "expected_answer": "The queries, keys, and values all come from the same place: the output of the previous encoder layer. Each position can attend to all positions in that previous layer.",
+    "expected_pages": [5],
+    "topic": "Encoder self-attention"
+  },
+  {
+    "id": 19,
+    "question": "Where are positional encodings added in the Transformer?",
+    "expected_answer": "Positional encodings are added to the input embeddings at the bottoms of both the encoder and decoder stacks. They have the same dimension as the embeddings so the two can be summed.",
+    "expected_pages": [6],
+    "topic": "Positional encoding"
+  },
+  {
+    "id": 20,
+    "question": "Why did the authors choose sinusoidal positional encodings?",
+    "expected_answer": "The authors hypothesized that fixed offsets could be represented as linear functions of positional encodings, helping the model learn relative positions. They also chose sinusoids because they may allow extrapolation to sequence lengths longer than those encountered during training.",
+    "expected_pages": [6],
+    "topic": "Positional encoding"
+  },
+  {
+    "id": 21,
+    "question": "How does the paper compare self-attention and recurrent layers in sequential operations and maximum path length?",
+    "expected_answer": "For self-attention, the table gives O(1) sequential operations and an O(1) maximum path length. For recurrent layers, it gives O(n) sequential operations and an O(n) maximum path length, where n is sequence length.",
+    "expected_pages": [6],
+    "topic": "Self-attention analysis"
+  },
+  {
+    "id": 22,
+    "question": "What approach do the authors suggest investigating to improve self-attention for very long sequences?",
+    "expected_answer": "They suggest restricting self-attention to a neighborhood of size r around each output position to improve computational performance on very long sequences. This increases the maximum path length to O(n/r), and they leave investigation of this approach for future work.",
+    "expected_pages": [7],
+    "topic": "Attention limitations"
+  },
+  {
+    "id": 23,
+    "question": "What training data and vocabulary did the authors use for English-to-German translation?",
+    "expected_answer": "They trained on the WMT 2014 English-German dataset of about 4.5 million sentence pairs, using byte-pair encoding with a shared source-target vocabulary of about 37,000 tokens.",
+    "expected_pages": [7],
+    "topic": "Training data"
+  },
+  {
+    "id": 24,
+    "question": "What hardware and training schedule did the paper report for the base and big Transformer models?",
+    "expected_answer": "The models were trained on one machine with eight NVIDIA P100 GPUs. Base models were trained for 100,000 steps, about 12 hours, while big models were trained for 300,000 steps, about 3.5 days.",
+    "expected_pages": [7],
+    "topic": "Training"
+  },
+  {
+    "id": 25,
+    "question": "Which optimizer and learning-rate schedule did the authors use?",
+    "expected_answer": "They used Adam with beta1 0.9, beta2 0.98, and epsilon 10^-9. The learning rate increased linearly during 4,000 warmup steps and then decreased in proportion to the inverse square root of the step number.",
+    "expected_pages": [7],
+    "topic": "Optimization"
+  },
+  {
+    "id": 26,
+    "question": "What did the paper report about label smoothing during training?",
+    "expected_answer": "The authors used label smoothing with a value of 0.1. They report that it hurts perplexity by making the model less certain, but improves accuracy and BLEU score.",
+    "expected_pages": [8],
+    "topic": "Training regularization"
+  },
+  {
+    "id": 27,
+    "question": "What English-to-German BLEU score did the Transformer big model achieve?",
+    "expected_answer": "The Transformer big model achieved 28.4 BLEU on the WMT 2014 English-to-German task, more than 2.0 BLEU above the previously reported models, including ensembles.",
+    "expected_pages": [8],
+    "topic": "Translation results"
+  },
+  {
+    "id": 28,
+    "question": "What did the authors observe when they varied the number of attention heads?",
+    "expected_answer": "In their English-to-German development-set experiments, single-head attention was 0.9 BLEU worse than the best setting, while quality also decreased when using too many heads.",
+    "expected_pages": [9],
+    "topic": "Model variations"
+  },
+  {
+    "id": 29,
+    "question": "How did the four-layer Transformer perform on English constituency parsing?",
+    "expected_answer": "The four-layer Transformer achieved an F1 score of 91.3 when trained only on WSJ data and 92.7 in the semi-supervised setting. The paper reports that the semi-supervised result exceeded previously reported results except for the Recurrent Neural Network Grammar.",
+    "expected_pages": [10],
+    "topic": "Parsing results"
+  },
+  {
+    "id": 30,
+    "question": "What future directions do the authors identify in their conclusion?",
+    "expected_answer": "They propose applying the Transformer to input and output modalities beyond text, investigating local restricted attention to handle large inputs and outputs such as images, audio, and video efficiently, and making generation less sequential.",
+    "expected_pages": [10],
+    "topic": "Conclusion and limitations"
+  }
+]
